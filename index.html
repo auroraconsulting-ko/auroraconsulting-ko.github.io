@@ -19,6 +19,10 @@
 #contact output{font-weight:bold;color:#24395c}
 #contact output.error{color:#932638}
 @media(max-width:540px){#contact .pair{grid-template-columns:1fr}}
+#contact fieldset{min-width:0;margin:0;padding:0;border:0}
+#pending{margin:0 0 20px;padding:13px 16px;background:white;border-left:3px solid #502855;font-size:15px}
+#contact fieldset:disabled button{opacity:.55;cursor:not-allowed}
+#contact fieldset:disabled input,#contact fieldset:disabled textarea,#contact fieldset:disabled select{color:#4c5365;opacity:1}
 </style></head><body id="top">
 <header><div><a class="logo" href="#top"><img src="aurora.svg" alt="Aurora Consulting"><b>오로라 컨설팅</b></a><nav id="nav"><a href="#insights">인사이트</a><a href="#about">회사 소개</a><a href="#services">전문 분야</a><a href="#programs">맞춤 프로그램</a></nav><a class="btn" href="#contact">상담 문의</a><button id="menu" aria-label="메뉴 열기 및 닫기" aria-expanded="false">☰</button></div></header>
 <div class="hero"><main><small>People &amp; Organization</small><h1>사람의 역량을 읽고<span>,</span><br>성장의 방향을 찾습니다<span>.</span></h1><p>오로라 컨설팅은 공공기관과 기업의 인재 선발부터<br>리더십 개발과 커리어 코칭까지 함께합니다.</p><a href="#programs" class="btn">맞춤 프로그램 찾기</a></main></div>
@@ -31,20 +35,20 @@
 <div class="pale"><section id="contact" class="split"><div><small>Contact</small><h2>상담 문의</h2><p>채용과 역량진단부터 교육·코칭까지<br>오로라 컨설팅에 문의해 주세요.</p>
 <address><a href="tel:+827079546300"><em>사무실</em>070-7954-6300</a><a href="tel:+821050557473"><em>휴대전화</em>010-5055-7473</a>
 <br>서울시 강남구 영동대로 602<br>삼성글로벌 비즈니스센터 6층 F161<br>(삼성동, 미켈란107)</address></div><div>
-<div class="notice" id="phoneOnly"><p>교육·평가·코칭 상담은 전화로 문의해 주세요.</p><a class="btn" href="tel:+827079546300">사무실로 전화하기</a></div>
-<form hidden method="post" aria-label="온라인 상담 문의">
+<p id="pending" role="status">온라인 문의 접수를 준비하고 있습니다. 현재는 작성과 전송이 불가능합니다.</p>
+<form method="post" aria-label="온라인 상담 문의"><fieldset disabled>
 <div class="pair"><label>성명<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label><label>소속 기관 (선택)<input name="organization" autocomplete="organization" maxlength="100"></label></div>
 <div class="pair"><label>회신 이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>연락처 (선택)<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label></div>
 <label>관심 분야<select name="topic" id="topic" required></select></label>
 <label>대상 및 희망 일정 (선택)<input name="schedule" id="who" maxlength="180" placeholder="예) 신임 팀장 20명, 3월 중 평일 오후"></label>
 <label>문의 내용<textarea name="message" id="msg" required maxlength="3000" rows="5" placeholder="상담하실 내용을 적어 주세요. 민감한 개인정보는 제외해 주세요."></textarea></label>
 <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
-<p class="hint">오로라 컨설팅은 문의에 답변하기 위해 성명, 이메일, 관심 분야, 문의 내용과 직접 입력한 선택 항목을 수집합니다. 동의하지 않으시면 전화로 상담하실 수 있습니다.</p>
+<p class="hint">오로라 컨설팅은 문의에 답변하기 위해 성명, 이메일, 관심 분야, 문의 내용과 직접 입력한 선택 항목을 수집합니다. 동의를 거부하실 수 있으며, 이 경우 온라인 문의 접수가 제한됩니다.</p>
 <p class="hint">전송 시 입력 내용은 <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"><u>Formspree(미국)</u></a>를 통해 담당자에게 전달됩니다.</p>
 <label class="agree"><input type="checkbox" name="consent" value="yes" required>개인정보 수집·이용 및 위와 같은 국외 전송에 동의합니다. (필수)</label>
 <button type="submit" class="btn">문의하기</button>
 <output role="status" aria-live="polite"></output>
-</form></div></section></div>
+</fieldset></form></div></section></div>
 <footer><div class="row"><b>오로라 컨설팅 · Aurora Consulting</b><a href="#top">맨 위로</a></div></footer>
 <dialog><button id="close" aria-label="닫기">×</button><small>Aurora Consulting</small><h2></h2><p></p><a href="#contact" class="btn">이 분야 상담 문의</a> <a class="viewplan" href="#programs">과정 예시 보기</a></dialog>
 <script>
@@ -64,8 +68,8 @@ const formId='';
 const inquiry=$('#contact form'), result=inquiry.querySelector('output'), submitInquiry=inquiry.querySelector('button');
 if(formId){
  inquiry.action='https://formspree.io/f/'+formId;
- $('#phoneOnly').hidden=true;
- inquiry.hidden=false;
+ $('#pending').hidden=true;
+ inquiry.querySelector('fieldset').disabled=false;
 }
 inquiry.oninput=()=>{if(!submitInquiry.disabled)result.textContent='';$('#msg').setCustomValidity('')};
 inquiry.onsubmit=async e=>{
@@ -82,7 +86,7 @@ inquiry.onsubmit=async e=>{
   if(!response.ok||receipt.errors||receipt.error||receipt.ok===false||!(receipt.ok||receipt.next))throw Error();
   inquiry.reset();result.textContent='문의가 접수되었습니다. 입력하신 이메일로 답변드리겠습니다.';
  }catch{
-  result.className='error';result.textContent='접수 여부를 확인할 수 없습니다. 잠시 후 다시 시도하거나 사무실(070-7954-6300)로 문의해 주세요.';
+  result.className='error';result.textContent='접수 여부를 확인할 수 없습니다. 입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도해 주세요.';
  }finally{clearTimeout(timer);submitInquiry.disabled=false}
 };
 </script><dialog class="article" aria-labelledby="article-title"><button class="dismiss" aria-label="닫기">×</button><small></small><h2 id="article-title"></h2><div></div><a href="#services" class="btn">관련 분야 살펴보기</a></dialog>
