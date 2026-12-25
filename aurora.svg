@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 198" role="img" aria-label="Aurora Consulting">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#97ad22"/><stop offset=".45" stop-color="#888058"/><stop offset="1" stop-color="#913d95"/></linearGradient><linearGradient id="shade" x2="1" y2=".25"><stop stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#210e23" stop-opacity=".42"/></linearGradient><path id="flag" d="M0 0H414V198C320 151 94 151 0 198Z"/></defs>
+<use href="#flag" fill="url(#sky)"/><use href="#flag" fill="url(#shade)"/>
+<g fill="white" text-anchor="middle" font-weight="bold"><text x="214" y="89" font-family="Arial,sans-serif" font-size="61" letter-spacing="14" textLength="311" lengthAdjust="spacingAndGlyphs">AURORA</text><text x="208" y="129" font-family="Georgia,serif" font-size="33" letter-spacing="3" textLength="170" lengthAdjust="spacingAndGlyphs">consulting</text></g></svg>

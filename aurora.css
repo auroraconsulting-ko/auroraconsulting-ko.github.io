@@ -1,0 +1,70 @@
+@font-face{font-family:AuroraRound;src:url(NanumSquareRoundB.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:AuroraRound;src:url(NanumSquareRoundEB.woff2) format("woff2");font-weight:800;font-display:swap}
+body,button,select,textarea,input,.logo b,small,address em{font-family:AuroraRound,"Apple SD Gothic Neo",sans-serif;font-weight:700}
+body{color:#222541;letter-spacing:-.022em}
+h1,h2,h3,b,strong,.logo b,nav a,summary,small,.btn,.tabs button,label{font-weight:800}
+h1{letter-spacing:-.045em}h2{letter-spacing:-.04em}
+@font-face{font-family:AuroraSerif;src:url(NanumMyeongjoBold.woff2) format('woff2');font-weight:700;font-display:swap}
+body{color:#041b37}
+header{border-bottom:1px solid #dbe1ea}
+main,header>div,section,footer>div{width:min(87%,1360px)}
+nav{gap:clamp(22px,3.5vw,62px)}
+h1,h2,h3,.logo b{font-family:AuroraSerif,serif;font-weight:700}
+.logo img{width:101px}.logo b{font-size:21px}
+.hero{background:#021229;overflow:hidden}
+.hero:before{inset:0 0 0 auto;width:61%;background:linear-gradient(90deg,#021229,transparent 37%),url(wave.webp) center/cover}
+main{height:clamp(470px,38vw,660px)}
+main small{color:#8bdeff;letter-spacing:.15em}
+main p{color:#ebf2ff;line-height:1.7}
+h1{font-size:clamp(38px,4vw,70px);line-height:1.36;margin:19px 0 20px}
+h1 span{color:inherit}
+.btn,main .btn,.tabs [aria-pressed=true]{border-radius:0;color:white;background:#075bdc}
+main .btn{padding:13px 26px;margin-top:28px}
+.btn:hover,main .btn:hover{background:#0849ad}
+header .btn{color:#063d92;background:transparent;border:1px solid #154589;padding:8px 20px}
+header .btn:hover{color:white}
+section small,dialog small,nav a:hover,summary:hover,.alt{color:#0656ba}
+#insights{padding:52px 0 58px;border-bottom:1px solid #c1cad6}
+.ins-title{display:flex;gap:20px;align-items:center;margin-bottom:26px}
+.ins-title h2{margin:0;font-size:34px}
+.ins-title span{font:italic 19px Georgia;color:#536176;border-left:1px solid #b9c5d4;padding-left:20px;letter-spacing:0}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:3%}
+.story{text-align:left;align-self:start}
+.photo{width:100%;aspect-ratio:1.95;background-image:url(stories.webp);background-size:auto 310%;margin-bottom:20px}
+.pic0{background-position:57% top}.pic1{background-position:center}.pic2{background-position:center bottom}
+.story:hover h3{color:#0656ba;text-decoration:underline;text-underline-offset:5px}
+h3{font-size:clamp(21px,1.85vw,32px);line-height:1.45;margin-top:6px;letter-spacing:-.055em}
+.story small{font-size:15px;letter-spacing:0}
+.article{width:min(92%,740px);padding:5%;max-height:86vh}
+dialog{border-radius:0;border-top:5px solid #075bdc}
+.dismiss{position:absolute;right:17px;top:5px;font-size:30px}
+.article p{margin-top:20px;font-size:17px;line-height:1.9;color:#243951}
+.card,.tabs button,select,input,textarea{border-radius:0}
+.card{border:0;border-top:1px solid #91a5bc;padding:26px 18px 26px 0}
+.card svg{display:none}.card:hover{border-color:#075bdc;color:#075bdc}
+.card strong{padding-right:28px}.card:after{right:4px;color:#075bdc}
+.pale{background:#f0f5fa}.aboutphoto{height:160px;background:url(hero.webp) 91% center/cover;margin:0 12% 24px 0}
+footer{background:#03172e}
+@media(max-width:960px){main p{font-size:16px}.hero:before{width:56%;background-position:42% center}main{height:450px}.logo b{display:none}}
+@media(max-width:720px){.logo img{width:92px}.logo b{display:block;font-size:17px}header .btn{padding:7px 11px}main{height:clamp(545px,116vw,660px);padding-top:42px}.hero:before{width:100%;height:59%;top:auto;background:linear-gradient(#021229,transparent 42%),url(wave.webp) center 43%/cover}h1{font-size:clamp(27px,8vw,43px);margin:15px 0}main p{font-size:clamp(14px,3.7vw,17px)}main .btn{font-size:15px;margin-top:19px;padding:10px 16px}.stories{grid-template-columns:1fr;gap:32px}.photo{margin-bottom:12px}#insights{padding:36px 0}.ins-title h2{font-size:27px}.ins-title span{font-size:16px}.article{padding:34px 22px}.article h2{font-size:23px}.aboutphoto{margin-right:0;height:190px}.card{padding:18px 0}.card:after{top:14px}}
+@media(max-width:405px){.logo b{display:none}}
+#programs{border-top:1px solid #c1cad6}
+#programs h2{margin-bottom:14px}
+.finder{display:grid;grid-template-columns:29% 1fr;margin-top:34px;align-items:start;gap:5%}
+.choices{display:grid;border-top:1px solid #b4c6db}
+.choices button{text-align:left;padding:19px 18px;border-bottom:1px solid #c8d4e2;font-size:18px}
+.choices button:hover{color:#0456bd;background:#eff6ff}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover{background:#06264b;color:#fff;box-shadow:inset 5px 0 #1ebad8}
+#outline small{letter-spacing:0;font-size:16px}
+#outline h3{margin:9px 0 23px;font-size:clamp(23px,2.1vw,34px)}
+#outline dl{display:grid;grid-template-columns:85px 1fr;gap:8px 0;padding:18px 0;border-block:1px solid #d3deec}
+#outline dd{margin:0;color:#34465c}
+#outline dt,#outline h4,.outcome b{font-weight:800}
+#outline h4{margin:22px 0 6px;font-size:18px}
+#outline ol{padding-left:22px;margin:0;color:#34465c}
+#outline li{padding:4px 0 4px 6px}
+#outline li::marker,.outcome b{color:#0755bb}
+.outcome{background:#f0f6fc;margin:18px 0 22px;padding:13px 18px}
+.outcome b{margin-right:14px}
+.viewplan{display:inline-block;margin:16px 0 0 15px;color:#064eb5;text-decoration:underline}
+@media(max-width:760px){.finder{display:block;margin-top:22px}.choices{grid-template-columns:1fr 1fr;margin-bottom:27px}.choices button{font-size:15px;padding:12px 8px;text-align:center}.choices button:last-child{grid-column:span 2}#outline dl{grid-template-columns:74px 1fr}.viewplan{margin-left:6px}}
