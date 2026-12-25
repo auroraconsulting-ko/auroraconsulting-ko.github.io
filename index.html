@@ -8,7 +8,18 @@
 .hero{position:relative;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#321537b8,#532f5938 48%,transparent 75%)}
 #contact{grid-template-columns:45% 55%}address{font-style:normal;line-height:1.9;margin-top:22px}address a{display:block;width:fit-content;letter-spacing:0}address a:hover{text-decoration:underline}address em{display:inline-block;width:62px;font-style:normal;color:#665171;font-size:14px}address p{margin:15px 0}.alt{margin-left:16px;color:#63396b;text-decoration:underline}.hint{font-size:14px;margin-top:14px}form{min-width:0}
 @media(max-width:960px){.logo b{display:none}#contact{grid-template-columns:1fr;gap:28px}}@media(max-width:720px){.logo img{width:97px}.logo b{display:block;font-size:16px}.logo{gap:8px}main small{font-size:11px;letter-spacing:.07em}main small:before{width:15px}.hero:before{background:linear-gradient(#32153799,transparent 78%)}}@media(max-width:410px){.logo b{display:none}.alt{margin-left:10px;font-size:14px}.btn{padding-inline:16px}}
-</style><link rel="stylesheet" href="aurora.css"></head><body id="top">
+</style><link rel="stylesheet" href="aurora.css"><style>
+#contact [hidden]{display:none!important}
+#contact .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#contact .agree{display:flex;align-items:flex-start;gap:9px;font-size:14px;margin:12px 0 18px}
+#contact .agree input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#502855}
+#contact .notice{background:white;border-left:3px solid #502855;padding:24px;align-self:center}
+#contact .notice p{margin:0 0 16px}
+#contact form button:disabled{opacity:.65;cursor:wait}
+#contact output{font-weight:bold;color:#24395c}
+#contact output.error{color:#932638}
+@media(max-width:540px){#contact .pair{grid-template-columns:1fr}}
+</style></head><body id="top">
 <header><div><a class="logo" href="#top"><img src="aurora.svg" alt="Aurora Consulting"><b>오로라 컨설팅</b></a><nav id="nav"><a href="#insights">인사이트</a><a href="#about">회사 소개</a><a href="#services">전문 분야</a><a href="#programs">맞춤 프로그램</a></nav><a class="btn" href="#contact">상담 문의</a><button id="menu" aria-label="메뉴 열기 및 닫기" aria-expanded="false">☰</button></div></header>
 <div class="hero"><main><small>People &amp; Organization</small><h1>사람의 역량을 읽고<span>,</span><br>성장의 방향을 찾습니다<span>.</span></h1><p>오로라 컨설팅은 공공기관과 기업의 인재 선발부터<br>리더십 개발과 커리어 코칭까지 함께합니다.</p><a href="#programs" class="btn">맞춤 프로그램 찾기</a></main></div>
 <section id="insights"><div class="ins-title"><h2>인사이트</h2><span>Featured Insights</span></div><div class="stories"></div></section>
@@ -19,10 +30,23 @@
 
 <div class="pale"><section id="contact" class="split"><div><small>Contact</small><h2>상담 문의</h2><p>채용과 역량진단부터 교육·코칭까지<br>오로라 컨설팅에 문의해 주세요.</p>
 <address><a href="tel:+827079546300"><em>사무실</em>070-7954-6300</a><a href="tel:+821050557473"><em>휴대전화</em>010-5055-7473</a>
-<p><a href="mailto:ko.hyunjoo@gmail.com">ko.hyunjoo@gmail.com</a></p>
-서울시 강남구 영동대로 602<br>삼성글로벌 비즈니스센터 6층 F161<br>(삼성동, 미켈란107)</address></div><form><label>관심 분야<select id="topic"></select></label><label>대상 및 희망 일정<input id="who" placeholder="예) 신임 팀장 20명, 3월 중 평일 오후"></label><label>문의 내용<textarea id="msg" required rows="4" placeholder="현재 고민과 기대하는 변화를 적어 주세요."></textarea></label><button class="btn" value="email">이메일 작성</button><button class="alt" value="copy">문의 내용 복사</button><p class="hint">기본 메일 앱에서 내용을 확인한 뒤 직접 보내 주세요. 앱이 열리지 않으면 문의 내용을 복사해 안내된 이메일 주소로 보내 주세요.</p><output aria-live="polite"></output><textarea id="copytext" aria-label="직접 복사할 문의 내용" hidden style="display:none" readonly></textarea></form></section></div>
+<br>서울시 강남구 영동대로 602<br>삼성글로벌 비즈니스센터 6층 F161<br>(삼성동, 미켈란107)</address></div><div>
+<div class="notice" id="phoneOnly"><p>교육·평가·코칭 상담은 전화로 문의해 주세요.</p><a class="btn" href="tel:+827079546300">사무실로 전화하기</a></div>
+<form hidden method="post" aria-label="온라인 상담 문의">
+<div class="pair"><label>성명<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label><label>소속 기관 (선택)<input name="organization" autocomplete="organization" maxlength="100"></label></div>
+<div class="pair"><label>회신 이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>연락처 (선택)<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label></div>
+<label>관심 분야<select name="topic" id="topic" required></select></label>
+<label>대상 및 희망 일정 (선택)<input name="schedule" id="who" maxlength="180" placeholder="예) 신임 팀장 20명, 3월 중 평일 오후"></label>
+<label>문의 내용<textarea name="message" id="msg" required maxlength="3000" rows="5" placeholder="상담하실 내용을 적어 주세요. 민감한 개인정보는 제외해 주세요."></textarea></label>
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+<p class="hint">오로라 컨설팅은 문의에 답변하기 위해 성명, 이메일, 관심 분야, 문의 내용과 직접 입력한 선택 항목을 수집합니다. 동의하지 않으시면 전화로 상담하실 수 있습니다.</p>
+<p class="hint">전송 시 입력 내용은 <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"><u>Formspree(미국)</u></a>를 통해 담당자에게 전달됩니다.</p>
+<label class="agree"><input type="checkbox" name="consent" value="yes" required>개인정보 수집·이용 및 위와 같은 국외 전송에 동의합니다. (필수)</label>
+<button type="submit" class="btn">문의하기</button>
+<output role="status" aria-live="polite"></output>
+</form></div></section></div>
 <footer><div class="row"><b>오로라 컨설팅 · Aurora Consulting</b><a href="#top">맨 위로</a></div></footer>
-<dialog><button id="close" aria-label="닫기">×</button><small>Aurora Consulting</small><h2></h2><p></p><a href="#contact" class="btn">이 분야 문의 작성</a> <a class="viewplan" href="#programs">과정 예시 보기</a></dialog>
+<dialog><button id="close" aria-label="닫기">×</button><small>Aurora Consulting</small><h2></h2><p></p><a href="#contact" class="btn">이 분야 상담 문의</a> <a class="viewplan" href="#programs">과정 예시 보기</a></dialog>
 <script>
 const data=[
 ['역량진단·평가','모의과제에서 관찰한 행동을 근거로 직무에 필요한 역량을 평가합니다.','승진 후보자와 관리자를 대상으로 발표, 집단토론, 역할수행 과정에서 나타난 행동을 기록합니다. 역량별 행동지표에 따라 평정하고 강점과 보완점을 정리합니다.',1,'M9 5H5V33H31V5H26 M12 3H24V9H12Z M11 17L14 20L19 14 M22 18H26 M11 26H26'],
@@ -36,8 +60,31 @@ function show(i){$('.grid').replaceChildren();tabs.forEach((b,k)=>b.setAttribute
 tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);$('#close').onclick=()=>dialog.close();
 [...data.map(d=>d[0]),'집합교육','원격교육','HR 컨설팅','기타 문의'].forEach(n=>$('#topic').add(new Option(n,n)));
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('header').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
-$('form').onsubmit=async e=>{e.preventDefault();let t='안녕하세요. '+$('#topic').value+' 관련 상담을 희망합니다.\n'+($('#who').value?$('#who').value+'\n':'')+$('#msg').value;if(e.submitter?.value!=='copy') {location.href='mailto:ko.hyunjoo@gmail.com?subject='+encodeURIComponent('[상담 문의] '+$('#topic').value)+'&body='+encodeURIComponent(t);return}try{await navigator.clipboard.writeText(t);$('output').textContent='복사했습니다. 이메일이나 메시지에 붙여 넣어 주세요.'}catch{let a=$('#copytext');a.hidden=false;a.style.display='block';a.value=t;a.select();$('output').textContent='아래 선택된 문장을 직접 복사해 주세요.'}};
-$('form').oninput=()=>{$('output').textContent='';$('#copytext').style.display='none'}
+const formId='';
+const inquiry=$('#contact form'), result=inquiry.querySelector('output'), submitInquiry=inquiry.querySelector('button');
+if(formId){
+ inquiry.action='https://formspree.io/f/'+formId;
+ $('#phoneOnly').hidden=true;
+ inquiry.hidden=false;
+}
+inquiry.oninput=()=>{if(!submitInquiry.disabled)result.textContent='';$('#msg').setCustomValidity('')};
+inquiry.onsubmit=async e=>{
+ e.preventDefault();
+ if(!formId||submitInquiry.disabled)return;
+ if(!$('#msg').value.trim()){$('#msg').setCustomValidity('문의 내용을 입력해 주세요.');$('#msg').reportValidity();return}
+ const payload=new FormData(inquiry);
+ submitInquiry.disabled=true;
+ result.className='';result.textContent='전송 중입니다…';
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch(inquiry.action,{method:'POST',body:payload,headers:{Accept:'application/json'},signal:controller.signal});
+  const receipt=await response.json();
+  if(!response.ok||receipt.errors||receipt.error||receipt.ok===false||!(receipt.ok||receipt.next))throw Error();
+  inquiry.reset();result.textContent='문의가 접수되었습니다. 입력하신 이메일로 답변드리겠습니다.';
+ }catch{
+  result.className='error';result.textContent='접수 여부를 확인할 수 없습니다. 잠시 후 다시 시도하거나 사무실(070-7954-6300)로 문의해 주세요.';
+ }finally{clearTimeout(timer);submitInquiry.disabled=false}
+};
 </script><dialog class="article" aria-labelledby="article-title"><button class="dismiss" aria-label="닫기">×</button><small></small><h2 id="article-title"></h2><div></div><a href="#services" class="btn">관련 분야 살펴보기</a></dialog>
 <script>
 const insights=[
